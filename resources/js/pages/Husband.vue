@@ -1,6 +1,6 @@
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import { router } from '@inertiajs/vue3'
 import GuestLayout from '@/layouts/GuestLayout.vue'
 import ProjectHeader from '@/components/ProjectHeader.vue'
@@ -67,6 +67,32 @@ const deleteFavor = (id: number) => {
         },
     })
 }
+
+const groupedFavors = computed(() => {
+    const groups = new Map<string, Favor[]>()
+
+    for (const item of props.favors) {
+        // slice(0, 10) handles both "2026-11-13" and "2026-11-13T00:00:00.000000Z"
+        const key = item.date ? item.date.slice(0, 10) : 'none'
+        if (!groups.has(key)) groups.set(key, [])
+        groups.get(key)!.push(item)
+    }
+
+    return [...groups]
+        .map(([key, items]) => ({
+            key,
+            label: key === 'none'
+                ? 'No date'
+                : useDateFormat(key, 'dddd, MMMM D, YYYY').value,
+            items,
+        }))
+        // newest date first, undated favors last (databases disagree on where NULLs go)
+        .sort((a, b) => {
+            if (a.key === 'none') return 1
+            if (b.key === 'none') return -1
+            return b.key.localeCompare(a.key)
+        })
+})
 </script>
 
 <template>
@@ -110,47 +136,48 @@ const deleteFavor = (id: number) => {
                     </Button>
                 </div>
 
-                <div class="space-y-2">
-                    <div
-                        v-for="item in props.favors"
-                        :key="item.id"
-                        class="flex items-center justify-between gap-4 rounded-lg border p-4"
-                        :class="editingFavor === item.id ? 'border-primary bg-muted' : ''"
+                <div class="space-y-6">
+                    <section
+                        v-for="group in groupedFavors"
+                        :key="group.key"
+                        class="space-y-2"
                     >
-                        <div class="min-w-0 flex-1">
-                            <div class="font-medium">
+                        <h2 class="text-sm font-semibold text-muted-foreground">
+                            {{ group.label }}
+                            <span class="font-normal">({{ group.items.length }})</span>
+                        </h2>
+
+                        <div
+                            v-for="item in group.items"
+                            :key="item.id"
+                            class="flex items-center justify-between gap-4 rounded-lg border p-4"
+                            :class="editingFavor === item.id ? 'border-primary bg-muted' : ''"
+                        >
+                            <div class="min-w-0 flex-1 font-medium">
                                 {{ item.favor }}
                             </div>
 
-                            <div class="text-sm text-muted-foreground">
-                                {{
-                                    item.date
-                                        ? useDateFormat(item.date, 'dddd, MMMM D, YYYY').value
-                                        : 'No date'
-                                }}
+                            <div class="flex shrink-0 gap-2">
+                                <Button
+                                    variant="outline"
+                                    size="icon"
+                                    @click="editFavor(item)"
+                                    title="Edit favor"
+                                >
+                                    <Pencil class="size-4" />
+                                </Button>
+
+                                <Button
+                                    variant="destructive"
+                                    size="icon"
+                                    @click="deleteFavor(item.id)"
+                                    title="Delete favor"
+                                >
+                                    <Trash2 class="size-4" />
+                                </Button>
                             </div>
                         </div>
-
-                        <div class="flex shrink-0 gap-2">
-                            <Button
-                                variant="outline"
-                                size="icon"
-                                @click="editFavor(item)"
-                                title="Edit favor"
-                            >
-                                <Pencil class="size-4" />
-                            </Button>
-
-                            <Button
-                                variant="destructive"
-                                size="icon"
-                                @click="deleteFavor(item.id)"
-                                title="Delete favor"
-                            >
-                                <Trash2 class="size-4" />
-                            </Button>
-                        </div>
-                    </div>
+                    </section>
                 </div>
 
             </div>

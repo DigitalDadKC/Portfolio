@@ -50,8 +50,8 @@ const toastOptions = {
     <div>
         <div>
             <Toaster
-                position="top-center"
-                :duration="3500"
+                position="top-right"
+                :duration="1500"
                 close-button
                 :toast-options="toastOptions"
             />

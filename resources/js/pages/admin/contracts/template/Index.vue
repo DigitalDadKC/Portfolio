@@ -48,38 +48,46 @@ function selectCategory(id: number) {
 }
 </script>
 
+
 <template>
     <Head title="Standard Clauses" />
 
     <AuthenticatedLayout>
         <template #header>
-            <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight text-center">Standard Contract</h2>
+            <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight text-center">
+                Standard Contract
+            </h2>
         </template>
 
-        <div class="container mx-auto w-full">
-            <div>
+        <div class="w-full max-w-none px-4 py-6 sm:px-6 lg:px-8 xl:px-10">
+
+            <div class="mb-8">
                 <h1 class="text-2xl font-semibold tracking-tight">
                     Clause Library
                 </h1>
 
-                <p class="text-sm text-muted-foreground">
+                <p class="text-sm text-muted-foreground mt-2">
                     Manage reusable contractual clauses and categories.
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 gap-6 lg:grid-cols-[280px_1fr]">
+            <div class="grid w-full grid-cols-1 gap-6 xl:grid-cols-[360px_minmax(0,1fr)]">
 
-                <CategoryPanel
-                    :clauseCategories
-                    :selected-category-id="selectedCategoryId"
-                    @select="selectCategory"
-                />
+                <div class="w-full min-w-0">
+                    <CategoryPanel
+                        :clauseCategories="clauseCategories"
+                        :selected-category-id="selectedCategoryId"
+                        @select="selectCategory"
+                    />
+                </div>
 
-                <ClausePanel
-                    :category="selectedCategory"
-                    :clauses="selectedClauses"
-                    :selected-category-index="selectedCategoryIndex"
-                />
+                <div class="w-full min-w-0">
+                    <ClausePanel
+                        :category="selectedCategory"
+                        :clauses="selectedClauses"
+                        :selected-category-index="selectedCategoryIndex"
+                    />
+                </div>
 
             </div>
         </div>

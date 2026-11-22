@@ -62,7 +62,7 @@ watch(isSearching, (searching) => option('disabled', searching))
 const saveOrder = () => {
     if (!props.category) return
 
-    router.post(route('admin.contract-template.sort'), {
+    router.post(route('admin.standard-clauses.sort'), {
         category_id: props.category.id,
         ids: list.value.map(clause => clause.id),
     }, {
@@ -152,9 +152,9 @@ watch(() => props.clauses, (clauses) => {
                 </div>
 
                 <div class="flex shrink-0 items-center gap-2">
-                    <Badge :variant="clause.is_active ? 'default' : 'secondary'">
+                    <!-- <Badge :variant="clause.is_active ? 'default' : 'secondary'">
                         {{ clause.is_active ? 'Active' : 'Inactive' }}
-                    </Badge>
+                    </Badge> -->
 
                     <ClauseDialog
                         :clause
@@ -162,7 +162,7 @@ watch(() => props.clauses, (clauses) => {
                     />
 
                     <ClauseDeleteDialog
-                        :clause="clause"
+                        :clause
                     />
                 </div>
             </div>

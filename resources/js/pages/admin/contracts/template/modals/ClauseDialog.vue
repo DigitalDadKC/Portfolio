@@ -20,7 +20,7 @@ const isSubmitting = ref(false)
 function submit() {
     isSubmitting.value = true
     if (!props.clause) {
-        router.post(route('admin.contract-template.store'), {
+        router.post(route('admin.standard-clauses.store'), {
             name: name.value,
             content: content.value,
             category: props.categoryId,
@@ -35,7 +35,7 @@ function submit() {
             }
         })
     } else {
-        router.patch(route('admin.contract-template.update', props.clause.id), {
+        router.patch(route('admin.standard-clauses.update', props.clause.id), {
             name: name.value,
             content: content.value,
             category: props.categoryId,

@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class StandardClause extends Model
 {
-    public function category() {
+    public function clauseCategory() {
         return $this->belongsTo(ClauseCategory::class);
     }
 }

@@ -8,6 +8,7 @@ use App\Models\ClauseCategory;
 use App\Models\Client;
 use App\Models\Contract;
 use App\Models\Service;
+use App\Models\StandardClause;
 use App\Services\Pdf\PdfService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -23,7 +24,7 @@ class ContractController extends Controller
             'contracts' => ContractResource::collection(Contract::with('client', 'employee', 'services')->get()),
             'clients' => Client::with('employees')->orderBy('company')->get(),
             'services' => Service::orderBy('name')->get(),
-            'standard-clauses' => ClauseCategory::with('standardClauses')->get(),
+            'clauseCategories' => ClauseCategory::with('standardClauses')->get(),
         ]);
     }
 

@@ -10,13 +10,14 @@ import { useDateFormat } from '@vueuse/core';
 import Multiselect from "@/components/Multiselect.vue";
 import Select from '@/components/Select.vue';
 import Input from '@/components/ui/input/Input.vue';
+import Textarea from '@/components/ui/textarea/Textarea.vue';
 
 const props = defineProps({
     new: Boolean,
     contract: Object,
     clients: Object,
     services: Object,
-    standardClauses: Object,
+    clauseCategories: Object,
 })
 
 const isDialogOpen = ref(false)
@@ -64,7 +65,12 @@ const submit = () => {
             </Button>
         </DialogTrigger>
 
-        <DialogContent class="sm:max-w-200 grid-rows-[auto_minmax(0,1fr)_auto] max-h-[90dvh] bg-light-primary dark:bg-dark-primary">
+        <DialogContent
+            class="w-[95vw] sm:max-w-400 h-[90dvh] max-h-[90dvh]
+                   grid grid-rows-[auto_minmax(0,1fr)_auto]
+                   overflow-hidden
+                   bg-light-primary dark:bg-dark-primary"
+        >
             <DialogHeader class="p-2">
                 <DialogTitle>{{ (props.new) ? 'New Contract' : 'Edit Contract' }}</DialogTitle>
                 <DialogDescription>
@@ -72,29 +78,32 @@ const submit = () => {
                 </DialogDescription>
             </DialogHeader>
 
-            <div class="grid grid-cols-4 gap-4">
-                <div class="col-span-2">
-                    <Label for="description">Client</Label>
-                    <Select :options="props.clients" property="company" v-model="form.client_id" />
-                </div>
-                <div class="col-span-2">
-                    <Label for="title">Price</Label>
-                    <FormattedInput type="currency" class="w-full" v-model="form.price" />
-                </div>
-                <div class="col-span-4">
-                    <Label>Services</Label>
-                    <Multiselect :options="props.services" placeholder="Select Service(s)" property="name" v-model="form.services" />
-                </div>
-                <div class="col-span-4">
-                    <div v-for="(section, index) in props.standardClauses" :key="section.id">
-                        {{ index+1 }} - {{ section.name }}
-                        <div v-for="(clause, i) in section.clauses" :key="clause.id">
-                            <p class="ml-4">
-                               <span class="font-semibold">{{ index+1 }}.{{ i+1 }} {{ clause.name }}</span>
-                               <p class="ml-4">
-                                    <Input v-model="clause.content" />
-                               </p>
-                            </p>
+            <div
+                class="min-h-0 overflow-y-auto overflow-x-hidden
+                overscroll-contain scroll-smooth px-4 py-6"
+            >
+                <div class="grid grid-cols-4 gap-4">
+                    <div class="col-span-2">
+                        <Label for="description">Client</Label>
+                        <Select :options="props.clients" property="company" v-model="form.client_id" />
+                    </div>
+                    <div class="col-span-2">
+                        <Label for="title">Price</Label>
+                        <FormattedInput type="currency" class="w-full" v-model="form.price" />
+                    </div>
+                    <div class="col-span-4">
+                        <Label>Services</Label>
+                        <Multiselect :options="props.services" placeholder="Select Service(s)" property="name" v-model="form.services" />
+                    </div>
+                    <div class="col-span-4">
+                        <div v-for="(section, index) in props.clauseCategories" :key="section.id">
+                            {{ index+1 }} - {{ section.name }}
+                            <div v-for="(clause, i) in section.standard_clauses" :key="clause.id">
+                                <p class="pl-8">
+                                <span>{{ index+1 }}.{{ i+1 }} {{ clause.name }}</span>
+                                    <Textarea v-model="clause.content" class="min-h-14" />
+                                </p>
+                            </div>
                         </div>
                     </div>
                 </div>

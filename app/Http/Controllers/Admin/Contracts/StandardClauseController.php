@@ -56,7 +56,6 @@ class StandardClauseController extends Controller
                 'content' => $request->content,
             ];
 
-            // If the clause moved to another category, put it at the end of the new one
             $moved = $request->filled('category') && (int) $request->category !== (int) $oldCategoryId;
 
             if ($moved) {
@@ -66,7 +65,6 @@ class StandardClauseController extends Controller
 
             $standardClause->update($attributes);
 
-            // Close the gap it left behind in the old category
             if ($moved) {
                 $this->resequence($oldCategoryId);
             }
@@ -82,7 +80,6 @@ class StandardClauseController extends Controller
         DB::transaction(function () use ($standardClause, $categoryId) {
             $standardClause->delete();
 
-            // Close the gap left by the deleted clause
             $this->resequence($categoryId);
         });
 

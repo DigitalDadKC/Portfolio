@@ -15,7 +15,7 @@ const props = defineProps({
     contracts: Object,
     clients: Object,
     services: Object,
-    standardClauses: Object,
+    clauseCategories: Object,
     // webhooks: Object,
 })
 
@@ -50,7 +50,7 @@ const { formatWithCommas } = useFormatCurrency();
                         <TableHead class="text-black">Created</TableHead>
                         <TableHead class="text-black">Updated</TableHead>
                         <TableHead class="text-black text-end">
-                            <Manage :new="true" :clients :services :standard-clauses></Manage>
+                            <Manage :new="true" :clients :services :clause-categories></Manage>
                         </TableHead>
                     </TableRow>
                 </TableHeader>

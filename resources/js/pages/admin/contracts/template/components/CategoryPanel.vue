@@ -97,7 +97,7 @@ watch(() => props.clauseCategories, (categories) => {
                 <button
                     v-for="(category, index) in filteredList"
                     :key="category.id"
-                    class="group flex w-full items-center gap-3 rounded-md px-3 py-3 text-left transition-colors"
+                    class="group flex w-full items-center gap-3 rounded-md p-1 text-left transition-colors cursor-pointer"
                     :class="selectedCategoryId === category.id
                         ? 'bg-accent text-accent-foreground'
                         : 'hover:bg-muted'"

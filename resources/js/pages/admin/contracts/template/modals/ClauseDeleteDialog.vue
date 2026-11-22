@@ -28,7 +28,7 @@ const isDeleting = ref(false)
 const submit = () => {
     isDeleting.value = true
 
-    router.delete(route('admin.contract-template.destroy', props.clause.id), {
+    router.delete(route('admin.standard-clauses.destroy', props.clause.id), {
         onSuccess: () => {
             isDialogOpen.value = false
         },
